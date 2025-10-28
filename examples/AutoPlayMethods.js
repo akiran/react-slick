@@ -4,10 +4,10 @@ import Slider from "react-slick";
 function AutoPlayMethods() {
   let sliderRef = useRef(null);
   const play = () => {
-    sliderRef.slickPlay();
+    sliderRef.current?.slickPlay();
   };
   const pause = () => {
-    sliderRef.slickPause();
+    sliderRef.current?.slickPause();
   };
 
   const settings = {
@@ -21,7 +21,7 @@ function AutoPlayMethods() {
   return (
     <div className="slider-container">
       <h2>Auto Play {"&"} Pause with buttons</h2>
-      <Slider ref={slider => (sliderRef = slider)} {...settings}>
+      <Slider ref={sliderRef} {...settings}>
         <div>
           <h3>1</h3>
         </div>

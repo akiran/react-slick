@@ -19,18 +19,13 @@ function SlickGoTo() {
     <div className="slider-container">
       <p>Total updates: {updateCount} </p>
       <input
-        onChange={e => sliderRef.slickGoTo(e.target.value)}
+        onChange={e => sliderRef.current?.slickGoTo(e.target.value)}
         value={slideIndex}
         type="range"
         min={0}
         max={3}
       />
-      <Slider
-        ref={slider => {
-          sliderRef = slider;
-        }}
-        {...settings}
-      >
+      <Slider ref={sliderRef} {...settings}>
         <div>
           <img src={baseUrl + "/abstract01.jpg"} />
         </div>

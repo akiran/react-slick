@@ -8,14 +8,14 @@ function AsNavFor() {
   let sliderRef2 = useRef(null);
 
   useEffect(() => {
-    setNav1(sliderRef1);
-    setNav2(sliderRef2);
+    setNav1(sliderRef1.current);
+    setNav2(sliderRef2.current);
   }, []);
   return (
     <div className="slider-container">
       <h2>Slider Syncing (AsNavFor)</h2>
       <h4>First Slider</h4>
-      <Slider asNavFor={nav2} ref={slider => (sliderRef1 = slider)}>
+      <Slider asNavFor={nav2} ref={sliderRef1}>
         <div>
           <h3>1</h3>
         </div>
@@ -38,7 +38,7 @@ function AsNavFor() {
       <h4>Second Slider</h4>
       <Slider
         asNavFor={nav1}
-        ref={slider => (sliderRef2 = slider)}
+        ref={sliderRef2}
         slidesToShow={3}
         swipeToSlide={true}
         focusOnSelect={true}
