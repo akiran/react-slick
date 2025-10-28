@@ -4,10 +4,10 @@ import Slider from "react-slick";
 function PreviousNextMethods() {
   let sliderRef = useRef(null);
   const next = () => {
-    sliderRef.slickNext();
+    sliderRef.current?.slickNext();
   };
   const previous = () => {
-    sliderRef.slickPrev();
+    sliderRef.current?.slickPrev();
   };
   const settings = {
     dots: true,
@@ -18,12 +18,7 @@ function PreviousNextMethods() {
   };
   return (
     <div className="slider-container">
-      <Slider
-        ref={slider => {
-          sliderRef = slider;
-        }}
-        {...settings}
-      >
+      <Slider ref={sliderRef} {...settings}>
         <div key={1}>
           <h3>1</h3>
         </div>
