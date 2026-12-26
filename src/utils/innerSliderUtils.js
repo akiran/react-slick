@@ -486,7 +486,10 @@ export const swipeEnd = (e, spec) => {
     switch (swipeDirection) {
       case "left":
       case "up":
-        newSlide = activeSlide + getSlideCount(spec);
+        // Keep the last page's target so a reverse swipe retraces the same step.
+        newSlide = canGoNext({ ...spec, currentSlide: activeSlide })
+          ? activeSlide + getSlideCount(spec)
+          : activeSlide;
         slideCount = swipeToSlide ? checkNavigable(spec, newSlide) : newSlide;
         state["currentDirection"] = 0;
         break;

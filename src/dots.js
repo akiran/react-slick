@@ -2,7 +2,6 @@
 
 import React from "react";
 import classnames from "classnames";
-import { clamp } from "./utils/innerSliderUtils";
 
 const getDotCount = spec => {
   let dots;
@@ -46,19 +45,13 @@ export class Dots extends React.PureComponent {
     const mouseEvents = { onMouseEnter, onMouseOver, onMouseLeave };
     let dots = [];
     for (let i = 0; i < dotCount; i++) {
-      let _rightBound = (i + 1) * slidesToScroll - 1;
-      let rightBound = infinite
-        ? _rightBound
-        : clamp(_rightBound, 0, slideCount - 1);
-      let _leftBound = rightBound - (slidesToScroll - 1);
-      let leftBound = infinite
-        ? _leftBound
-        : clamp(_leftBound, 0, slideCount - 1);
+      const leftBound = i * slidesToScroll;
+      const rightBound = (i + 1) * slidesToScroll - 1;
 
       let className = classnames({
         "slick-active": infinite
           ? currentSlide >= leftBound && currentSlide <= rightBound
-          : currentSlide === leftBound
+          : currentSlide === Math.min(leftBound, slideCount - slidesToShow)
       });
 
       let dotOptions = {
