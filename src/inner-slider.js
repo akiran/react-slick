@@ -593,10 +593,11 @@ export class InnerSlider extends React.Component {
         this.setState({ autoplaying: "focused" });
       }
     } else {
-      // pauseType  is 'hovered'
-      if (autoplaying === "playing") {
-        this.setState({ autoplaying: "hovered" });
-      }
+      // Leaving the dots and entering the track (or vice versa) can be
+      // batched, so include any pending resume when checking for a pause.
+      this.setState(state =>
+        state.autoplaying === "playing" ? { autoplaying: "hovered" } : null
+      );
     }
   };
   onDotsOver = () => this.props.autoplay && this.pause("hovered");
@@ -677,7 +678,7 @@ export class InnerSlider extends React.Component {
       dotProps = {
         ...dotProps,
         clickHandler: this.changeSlide,
-        onMouseEnter: pauseOnDotsHover ? this.onDotsLeave : null,
+        onMouseEnter: pauseOnDotsHover ? this.onDotsOver : null,
         onMouseOver: pauseOnDotsHover ? this.onDotsOver : null,
         onMouseLeave: pauseOnDotsHover ? this.onDotsLeave : null
       };
