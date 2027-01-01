@@ -6,6 +6,19 @@ import json2mq from "json2mq";
 import defaultProps from "./default-props";
 import { canUseDOM, filterSettings } from "./utils/innerSliderUtils";
 
+// Resolve the documented easing alias before merging settings so that each
+// responsive override has the same precedence as the top-level props.
+const withCssEase = settings => {
+  if (
+    settings &&
+    settings.cssEase === undefined &&
+    settings.easing !== undefined
+  ) {
+    return { ...settings, cssEase: settings.easing };
+  }
+  return settings;
+};
+
 export default class Slider extends React.Component {
   constructor(props) {
     super(props);
@@ -99,9 +112,13 @@ export default class Slider extends React.Component {
       settings =
         newProps[0].settings === "unslick"
           ? "unslick"
-          : { ...defaultProps, ...this.props, ...newProps[0].settings };
+          : {
+              ...defaultProps,
+              ...withCssEase(this.props),
+              ...withCssEase(newProps[0].settings)
+            };
     } else {
-      settings = { ...defaultProps, ...this.props };
+      settings = { ...defaultProps, ...withCssEase(this.props) };
     }
 
     // force scrolling by one if centerMode is on

@@ -1,3 +1,11 @@
+### Animation easing
+
+Set `cssEase` or `easing` to a CSS timing function (for example, `linear` or
+`ease-in-out`) to control slide and fade transitions when `useCSS` is enabled.
+When both settings are supplied at the same level, `cssEase` takes precedence.
+Responsive settings override base settings; the default remains `ease` when
+neither is supplied.
+
 ### Methods
 
 | Name         | Arguments          | Description                 |
